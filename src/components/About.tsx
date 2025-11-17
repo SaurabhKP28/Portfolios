@@ -1,4 +1,4 @@
-import { Briefcase, Camera, Code, Lightbulb } from 'lucide-react';
+import { Briefcase, Code, Lightbulb } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
 import ProfileImageEditor from './ProfileImageEditor';
 
@@ -6,6 +6,7 @@ const About = memo(function About() {
   const [profileImage, setProfileImage] = useState<string | null>(() => {
     return localStorage.getItem('profileImage');
   });
+
   const [showImageEditor, setShowImageEditor] = useState(false);
 
   const handleSaveImage = useCallback((imageUrl: string) => {
@@ -13,6 +14,7 @@ const About = memo(function About() {
     setShowImageEditor(false);
     localStorage.setItem('profileImage', imageUrl);
   }, []);
+
   return (
     <section id="about" className="min-h-screen flex items-center py-20 bg-slate-50">
       <div className="container mx-auto px-6">
@@ -25,7 +27,7 @@ const About = memo(function About() {
 
         <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           <div className="flex justify-center">
-            <div className="relative group">
+            <div className="relative">
               <div className="w-72 h-72 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 p-1">
                 <div className="w-full h-full rounded-full bg-slate-50 flex items-center justify-center overflow-hidden">
                   {profileImage ? (
@@ -42,13 +44,9 @@ const About = memo(function About() {
                   )}
                 </div>
               </div>
-              <button
-                onClick={() => setShowImageEditor(true)}
-                className="absolute top-4 right-4 bg-white rounded-full p-3 shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-110 opacity-0 group-hover:opacity-100"
-                title="Change profile image"
-              >
-                <Camera className="text-purple-600" size={24} />
-              </button>
+
+              {/* Removed Camera Button Completely */}
+
               <div className="absolute -bottom-4 -right-4 bg-white rounded-full p-4 shadow-xl">
                 <Code className="text-purple-600" size={32} />
               </div>

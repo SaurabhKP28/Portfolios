@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Plus } from 'lucide-react';
+import { ExternalLink, Github } from 'lucide-react';
 import { memo, useCallback, useEffect, useState } from 'react';
 import { projects as initialProjects } from '../data/projects';
 import { Project } from '../types/project';
@@ -9,6 +9,7 @@ const Projects = memo(function Projects() {
     const saved = localStorage.getItem('projects');
     return saved ? JSON.parse(saved) : initialProjects;
   });
+
   const [showForm, setShowForm] = useState(false);
   const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
@@ -36,15 +37,7 @@ const Projects = memo(function Projects() {
           <p className="mt-6 text-gray-600 text-lg">Check out my recent work</p>
         </div>
 
-        <div className="flex justify-end mb-8">
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full font-semibold hover:shadow-lg hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105"
-          >
-            <Plus size={20} />
-            Add New Project
-          </button>
-        </div>
+        {/* Add New Project button removed, so Plus icon is unused */}
 
         {showForm && (
           <div className="mb-12 max-w-2xl mx-auto">
@@ -70,7 +63,12 @@ const Projects = memo(function Projects() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   loading="lazy"
                 />
-                <div className={`absolute inset-0 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-300 ${hoveredProject === project.id ? 'opacity-100' : 'opacity-0'}`}>
+
+                <div
+                  className={`absolute inset-0 bg-gradient-to-t from-black/80 to-transparent transition-opacity duration-300 ${
+                    hoveredProject === project.id ? 'opacity-100' : 'opacity-0'
+                  }`}
+                >
                   <div className="absolute bottom-4 left-4 right-4 flex gap-3">
                     {project.liveDemo && (
                       <a
@@ -81,6 +79,7 @@ const Projects = memo(function Projects() {
                         Live Demo
                       </a>
                     )}
+
                     {project.github && (
                       <a
                         href={project.github}
@@ -98,6 +97,7 @@ const Projects = memo(function Projects() {
                 <h3 className="text-2xl font-bold mb-3 text-gray-800 group-hover:text-purple-600 transition-colors duration-300">
                   {project.title}
                 </h3>
+
                 <p className="text-gray-600 mb-4 line-clamp-2">
                   {project.description}
                 </p>
@@ -116,6 +116,7 @@ const Projects = memo(function Projects() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
